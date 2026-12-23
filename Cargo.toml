@@ -1,6 +1,6 @@
 [package]
 name = "ai-account-switcher"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 license = "MIT"
 description = "Codex 와 Claude 계정을 바꿔 끼우는 Windows 트레이 프로그램"
