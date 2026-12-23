@@ -6,9 +6,9 @@
 
 [16초 소개 영상 보기 (MP4 · 소리 포함)](assets/intro.mp4)
 
-[![최신 릴리즈](https://img.shields.io/github/v/release/logsim5295/AI-Account-Switcher)](https://github.com/logsim5295/AI-Account-Switcher/releases/latest)
-[![다운로드 수](https://img.shields.io/github/downloads/logsim5295/AI-Account-Switcher/total)](https://github.com/logsim5295/AI-Account-Switcher/releases)
-[![테스트](https://github.com/logsim5295/AI-Account-Switcher/actions/workflows/test.yml/badge.svg)](https://github.com/logsim5295/AI-Account-Switcher/actions/workflows/test.yml)
+[![최신 릴리즈](https://img.shields.io/github/v/release/zinzza/AI-Account-Switcher)](https://github.com/zinzza/AI-Account-Switcher/releases/latest)
+[![다운로드 수](https://img.shields.io/github/downloads/zinzza/AI-Account-Switcher/total)](https://github.com/zinzza/AI-Account-Switcher/releases)
+[![테스트](https://github.com/zinzza/AI-Account-Switcher/actions/workflows/test.yml/badge.svg)](https://github.com/zinzza/AI-Account-Switcher/actions/workflows/test.yml)
 [![라이선스: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![Windows 10 | 11](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-lightgrey)
 
@@ -22,11 +22,13 @@ Codex(데스크톱 앱 · CLI), Claude 데스크톱 앱, 터미널 Claude Code �
 
 **보관한 로그인은 이 PC 안에 있다.** Windows 사용자 계정으로만 풀리게 잠겨 있고, 사용량을 물을 때 그 서비스의 주소로만 보낸다.
 
-[![Windows용 다운로드](https://img.shields.io/badge/Windows%EC%9A%A9_%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-.exe-2ea44f?style=for-the-badge)](https://github.com/logsim5295/AI-Account-Switcher/releases/latest/download/AIAccountSwitcher.exe)
+[![Windows용 다운로드](https://img.shields.io/badge/Windows%EC%9A%A9_%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-.exe-2ea44f?style=for-the-badge)](https://github.com/zinzza/AI-Account-Switcher/releases/latest/download/AIAccountSwitcher.exe)
 
-[설치](#설치) · [처음 쓰기](#처음-쓰기) · [동작 방식](#동작-방식) · [데이터](#데이터) · [주의사항](#주의사항) · [빌드](#빌드)
+[설치](#설치) · [처음 쓰기](#처음-쓰기) · [동작 방식](#동작-방식) · [데이터](#데이터) · [주의사항](#주의사항) · [빌드](#빌드) · [원본과 라이선스](#원본과-라이선스)
 
 비공식 프로그램이다. OpenAI · Anthropic 과 관계가 없다.
+
+[logsim5295/AI-Account-Switcher](https://github.com/logsim5295/AI-Account-Switcher) 를 포크해 Rust 로 포팅한 버전이다.
 
 </div>
 
@@ -42,15 +44,24 @@ Codex(데스크톱 앱 · CLI), Claude 데스크톱 앱, 터미널 Claude Code �
 
 이 프로그램은 계정마다 로그인을 보관해 두었다가 바꿔 끼운다. 로그인은 계정마다 한 번만 한다.
 
+## Rust 포팅
+
+원본은 C#(.NET)으로 만든 프로그램이다. 이 저장소는 같은 기능을 Rust 와 Windows API 로 다시 썼다.
+
+- **파일 하나로 돈다.** exe 가 약 0.8MB 이고, .NET 이나 VC++ 재배포 패키지를 따로 깔지 않는다.
+- **보관해 둔 계정을 이어서 쓴다.** 데이터 폴더와 형식이 원본과 같아, 원본에서 등록한 계정을 읽는다.
+- **버전은 따로 매긴다.** 이 저장소의 버전은 0.1 부터 시작하고, 원본의 버전 번호와 관계가 없다.
+- **자동 업데이트는 없다.** 원본 v1.2.0 에 들어간 새 버전 알림과 자동 업데이트는 옮기지 않았다. 새 버전은 [릴리즈](https://github.com/zinzza/AI-Account-Switcher/releases)에서 받는다.
+
 ## 설치
 
-1. 위의 **Windows용 다운로드** 버튼으로 `AIAccountSwitcher.exe` 를 받는다.
-2. 원하는 폴더에 두고 실행한다. 설치 과정이 없고 .NET 을 따로 깔지 않아도 된다.
+1. [`AIAccountSwitcher.exe`](https://github.com/zinzza/AI-Account-Switcher/releases/latest/download/AIAccountSwitcher.exe) 를 받는다.
+2. 원하는 폴더에 두고 실행한다. 설치 과정이 없고 따로 깔 것도 없다.
 3. 작업표시줄 오른쪽 알림 영역에 아이콘이 생긴다. Windows 11 은 새 아이콘을 `^` 안에 숨긴다.
    끌어서 작업표시줄에 꺼내 둔다.
 
 서명하지 않은 프로그램이라 처음 실행할 때 Windows 가 "PC 보호" 창을 띄울 수 있다.
-`추가 정보` 를 누른 뒤 `실행` 을 누른다. 받은 파일은 릴리즈의 `SHA256SUMS.txt` 로 대조할 수 있다.
+`추가 정보` 를 누른 뒤 `실행` 을 누른다. 받은 파일은 릴리즈의 [`SHA256SUMS.txt`](https://github.com/zinzza/AI-Account-Switcher/releases/latest/download/SHA256SUMS.txt) 로 대조할 수 있다.
 
 | 필요한 것 | 내용 |
 |---|---|
@@ -77,7 +88,7 @@ Codex(데스크톱 앱 · CLI), Claude 데스크톱 앱, 터미널 Claude Code �
 | `등록 안 된 로그인` 카드 | 등록 안 된 계정으로 로그인돼 있을 때만 보인다 |
 | 계정 추가 | 지금 로그인을 보관하고 로그인 화면(Claude Code 는 터미널)을 연다 |
 | 위쪽의 새로 고침 | 모든 계정의 사용량을 지금 다시 받는다 |
-| 위쪽의 설정 | Windows 시작 시 실행(처음 실행할 때 켜진다), 화면 모드(Windows 설정 따름 · 밝게 · 어둡게), 데이터 폴더 열기, 버전과 GitHub 주소, 프로그램 종료 |
+| 위쪽의 설정 | Windows 시작 시 실행(처음 실행할 때 켜진다), 화면 모드(Windows 설정 따름 · 밝게 · 어둡게), 데이터 폴더 열기, 버전 확인, GitHub 에서 보기, 최신 버전 받기, 프로그램 종료 |
 
 패널은 바깥을 누르거나 Esc 를 누르면 닫힌다. 화살표 키와 Enter 로도 고를 수 있다.
 계정이 많아 화면 높이를 넘으면 카드만 마우스 휠로 넘어가고, 위쪽 머리줄과 맨 아래 `계정 추가` 는 제자리에 남는다.
@@ -131,7 +142,7 @@ Claude 데스크톱 앱은 로그인을 데이터 폴더의 두 군데에 둔다
 Claude 안의 터미널에서 이 프로그램을 띄우면 스스로 탐색기를 거쳐 다시 시작한다.
 Claude 는 끝날 때 자기가 띄운 프로그램도 끝내므로, 그대로 두면 전환 도중에 이 프로그램이 죽는다.
 
-Claude 쪽 방식은 [SnlperStripes/claude-account-switcher](https://github.com/SnlperStripes/claude-account-switcher)(Apache-2.0)를 참고해 C# 으로 새로 썼다.
+Claude 쪽 방식은 [SnlperStripes/claude-account-switcher](https://github.com/SnlperStripes/claude-account-switcher)(Apache-2.0)를 참고해 새로 썼다.
 
 ### Claude Code (터미널)
 
@@ -176,12 +187,13 @@ Claude 쪽 방식은 [SnlperStripes/claude-account-switcher](https://github.com/
 |---|---|
 | `%USERPROFILE%\.ai-account-switcher\accounts.json` | Codex 계정의 이름 · 이메일 · 요금제 목록. 토큰은 없다 |
 | `%USERPROFILE%\.ai-account-switcher\accounts\*.bin` | Codex 계정별 로그인 사본. Windows 사용자 계정으로만 풀리게 암호화돼 있다 |
+| `%USERPROFILE%\.ai-account-switcher\backups\*.bin` | 어느 계정 것인지 알 수 없는 Codex 로그인 파일의 사본. 같은 방식으로 암호화돼 있다 |
 | `%USERPROFILE%\.ai-account-switcher\claude\accounts.json` | Claude 계정의 이름 · 이메일 · 요금제 목록. 토큰은 없다 |
 | `%USERPROFILE%\.ai-account-switcher\claude\accounts\` | Claude 계정별 로그인 항목과 쿠키 파일. Claude 가 잠근 그대로다 |
 | `%USERPROFILE%\.ai-account-switcher\claude\backups\` | 전환 전에 뜬 Claude 파일 사본. 최근 10개 |
 | `%USERPROFILE%\.ai-account-switcher\claude-code\accounts.json` | Claude Code 계정의 이름 · 이메일 · 요금제 목록. 토큰은 없다 |
 | `%USERPROFILE%\.ai-account-switcher\claude-code\accounts\` | Claude Code 계정별 로그인 항목. Windows 사용자 계정으로만 풀리게 암호화돼 있다 |
-| `%USERPROFILE%\.ai-account-switcher\settings.json` | 패널의 화면 모드 |
+| `%USERPROFILE%\.ai-account-switcher\settings.json` | 패널의 화면 모드, Windows 시작 시 실행을 처음 한 번 켰는지 |
 | `%USERPROFILE%\.ai-account-switcher\usage.json` | 마지막으로 읽은 사용량. 퍼센트와 시각만 담고, 다시 띄운 직후에 보인다 |
 | `%USERPROFILE%\.ai-account-switcher\switcher.log` | 동작 기록. 토큰 값은 적지 않는다 |
 
@@ -204,7 +216,7 @@ Claude 의 토큰은 풀어서 디스크에 적지 않는다. 사용량을 물�
 Codex
 
 - Codex 안에서 로그아웃하지 않는다. 로그아웃이 그 로그인을 서버에서 끊으면 보관한 사본도 못 쓰게 된다.
-  실제로 끊는지는 확인하지 못했다. 사본이 안 먹으면 `새 Codex 계정 추가...` 로 다시 로그인한다.
+  실제로 끊는지는 확인하지 못했다. 사본이 안 먹으면 `계정 추가` 에서 Codex 를 골라 다시 로그인한다.
 - API 키로 로그인한 계정은 사용량이 보이지 않는다.
 - `CODEX_HOME` 환경 변수가 있으면 그 폴더의 `auth.json` 을 쓴다.
 - Codex 가 로그인 정보를 파일이 아니라 Windows 자격 증명 저장소에 두도록 설정돼 있으면 동작하지 않는다.
@@ -212,7 +224,7 @@ Codex
 Claude
 
 - Claude 메뉴의 로그아웃을 쓰지 않는다. 로그아웃은 그 로그인을 서버에서 끊어, 보관한 사본까지 못 쓰게 만든다.
-  계정을 더할 때는 `새 Claude 계정 추가...` 를 쓴다.
+  계정을 더할 때는 `계정 추가` 에서 Claude 를 고른다.
 - Claude 는 Code 탭의 대화 목록을 계정별로 따로 둔다. 계정을 바꾸면 다른 계정에서 하던 대화는 목록에 보이지 않는다.
   대화는 디스크에 남아 있고, 그 계정으로 돌아가면 다시 보인다.
 - 데스크톱 앱의 Code 탭은 데스크톱 앱의 로그인을 쓴다. 터미널 Claude Code 의 계정과는 따로 바뀐다.
@@ -223,7 +235,7 @@ Claude Code (터미널)
 
 - 실제 계정 둘로 전환해 보는 확인은 아직 하지 못했다. 테스트는 가짜 설정 폴더로만 했다.
 - Claude Code 의 `/logout` 을 쓰지 않는다. 로그아웃이 그 로그인을 서버에서 끊으면 보관한 사본도 못 쓰게 된다.
-  실제로 끊는지는 확인하지 못했다. 계정을 더할 때는 `새 Claude Code 계정 추가...` 를 쓴다.
+  실제로 끊는지는 확인하지 못했다. 계정을 더할 때는 `계정 추가` 에서 Claude Code 를 고른다.
 - 전환할 때 터미널과 편집기 확장(VS Code 등)에서 도는 Claude Code 를 끝낸다. 대화는 `claude --resume` 으로 이어 갈 수 있다.
 - npm 으로 설치해 `node.exe` 로 도는 Claude Code 는 찾지 못한다. 이 경우 전환 전에 직접 닫는다.
 - `CLAUDE_CONFIG_DIR` 환경 변수가 있으면 그 폴더의 `.credentials.json` 과 `.claude.json` 을 쓴다.
@@ -231,30 +243,47 @@ Claude Code (터미널)
 
 ## 빌드
 
-.NET 10 SDK 가 필요하다.
+[Rust](https://rustup.rs)(stable, MSVC)와 Visual Studio Build Tools 의 C++ 도구가 필요하다.
 
 ```powershell
-dotnet test AIAccountSwitcher.slnx
+cargo test
 ```
 
 ```powershell
-dotnet publish src\AIAccountSwitcher\AIAccountSwitcher.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o publish
+cargo build --release
 ```
+
+`target\release\AIAccountSwitcher.exe` 가 만들어진다.
 
 테스트는 임시 폴더와 가짜 응답만 쓴다. 실제 Codex · Claude · Claude Code 의 로그인 파일을 건드리지 않고 서버에도 묻지 않는다.
-다시 게시할 때는 실행 중인 프로그램을 먼저 종료한다.
+다시 빌드할 때는 실행 중인 프로그램을 먼저 종료한다.
 
-`v1.2.3` 같은 태그를 올리면 GitHub Actions 가 테스트한 뒤 exe 를 만들어 릴리즈에 붙인다.
+배포는 `scripts\release.ps1` 로 한다. 검사 · 테스트 · 빌드를 거쳐 GitHub Releases 에 올린다. 자세한 것은 [배포 절차](docs/release.md)에 있다.
 
 | 파일 | 내용 |
 |---|---|
-| `src\AIAccountSwitcher\AuthFile.cs` | Codex 의 `auth.json` 이 어느 계정의 것인지 가려낸다 |
-| `src\AIAccountSwitcher\AccountStore.cs` | Codex 계정 보관 · 전환 · 되저장 |
-| `src\AIAccountSwitcher\CodexProcesses.cs` | 실행 중인 Codex 를 찾고 닫고 다시 켠다 |
-| `src\AIAccountSwitcher\ClaudeDesktop.cs` | Claude 의 파일 자리, `config.json` 다루기, 토큰 풀기, 설정 저널 처리 |
-| `src\AIAccountSwitcher\ClaudeStore.cs` | Claude 계정 목록의 공통 부분, 데스크톱 앱 계정 보관 · 전환 · 되돌리기 |
-| `src\AIAccountSwitcher\ClaudeCode.cs` | 터미널 Claude Code 의 로그인 자리, 계정 보관 · 전환 |
-| `src\AIAccountSwitcher\ClaudeProcesses.cs` | 실행 중인 Claude 와 터미널 Claude Code 를 찾고 끝낸다. Claude 는 다시 켠다 |
-| `src\AIAccountSwitcher\Usage.cs` | 사용량 조회 · 해석 · 조회 주기 |
-| `src\AIAccountSwitcher\TrayApp.cs` | 알림 영역 아이콘, 패널에 보일 내용, 전환 · 등록 동작 |
-| `src\AIAccountSwitcher\Flyout.cs` | 패널 창. 카드 · 막대 그리기, 밝은 · 어두운 색, 마우스 · 키보드 |
+| `src\auth_file.rs` | Codex 의 `auth.json` 이 어느 계정의 것인지 가려낸다 |
+| `src\account_store.rs` | Codex 계정 보관 · 전환 · 되저장 |
+| `src\codex_processes.rs` | 실행 중인 Codex 를 찾고 닫고 다시 켠다 |
+| `src\claude_desktop.rs` | Claude 의 파일 자리, `config.json` 다루기, 토큰 풀기, 설정 저널 처리 |
+| `src\claude_store.rs` | Claude 계정 목록의 공통 부분, 데스크톱 앱 계정 보관 · 전환 · 되돌리기 |
+| `src\claude_code.rs` | 터미널 Claude Code 의 로그인 자리, 계정 보관 · 전환 |
+| `src\claude_processes.rs` | 실행 중인 Claude 와 터미널 Claude Code 를 찾고 끝낸다. Claude 는 다시 켠다 |
+| `src\processes.rs` | 프로세스 찾기 · 끝내기의 공통 부분 |
+| `src\usage.rs` | 사용량 조회 · 해석 · 조회 주기 |
+| `src\http.rs` | HTTPS 요청 (WinHTTP) |
+| `src\app.rs` | 패널에 보일 내용, 전환 · 등록 동작 |
+| `src\flyout.rs` | 패널 창. 카드 · 막대 그리기, 마우스 · 키보드 |
+| `src\gfx.rs` | 도형 · 글자 그리기 (GDI+ · GDI) |
+| `src\ui.rs` | 알림 영역 아이콘, 확인 창, 이름 입력 창 |
+| `src\settings.rs` | 화면 모드와 색, Windows 시작 시 실행 |
+| `src\tests\` | 테스트 |
+| `scripts\` | 배포용 빌드와 GitHub 배포 |
+| `docs\` | 배포 절차와 작업 규칙 |
+
+## 원본과 라이선스
+
+- 원본: [logsim5295/AI-Account-Switcher](https://github.com/logsim5295/AI-Account-Switcher)
+- 이 저장소: [zinzza/AI-Account-Switcher](https://github.com/zinzza/AI-Account-Switcher) (원본의 포크, Rust 포팅)
+
+[MIT 라이선스](LICENSE)를 따른다. 원저작자의 저작권 표시를 그대로 둔다.
