@@ -1,7 +1,8 @@
-// 버전 정보와 매니페스트를 exe 에 넣는다. 릴리즈할 때는 APP_VERSION 으로 태그의 버전을 받는다.
+// 아이콘, 버전 정보, 매니페스트를 exe 에 넣는다. 릴리즈할 때는 APP_VERSION 으로 태그의 버전을 받는다.
 fn main() {
     println!("cargo:rerun-if-env-changed=APP_VERSION");
     println!("cargo:rerun-if-changed=app.manifest");
+    println!("cargo:rerun-if-changed=assets/icon.ico");
     let version = std::env::var("APP_VERSION")
         .ok()
         .filter(|v| !v.is_empty())
@@ -21,6 +22,7 @@ fn main() {
     let mut resource = winresource::WindowsResource::new();
     resource
         .set_manifest_file("app.manifest")
+        .set_icon("assets/icon.ico")
         .set_language(0x0412)
         .set_version_info(winresource::VersionInfo::FILEVERSION, number)
         .set_version_info(winresource::VersionInfo::PRODUCTVERSION, number)

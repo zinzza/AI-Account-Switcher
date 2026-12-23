@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/icon.png" width="96" alt="AI Account Switcher 아이콘">
+
 <a href="assets/intro.mp4">
   <img src="assets/intro.webp" width="880" alt="AI Account Switcher 사용 예시. Windows 트레이에서 Codex 계정별 사용량과 초기화 시각을 확인하고 개인 계정에서 회사 계정으로 전환한다.">
 </a>
@@ -278,7 +280,8 @@ cargo build --release
 | `src\ui.rs` | 알림 영역 아이콘, 확인 창, 이름 입력 창 |
 | `src\settings.rs` | 화면 모드와 색, Windows 시작 시 실행 |
 | `src\tests\` | 테스트 |
-| `scripts\` | 배포용 빌드와 GitHub 배포 |
+| `assets\icon.ico` | 프로그램 아이콘. `scripts\make-icon.py` 로 그린다 |
+| `scripts\` | 배포용 빌드와 GitHub 배포, 아이콘 그리기 |
 | `docs\` | 배포 절차와 작업 규칙 |
 
 ## 원본과 라이선스
