@@ -1,5 +1,3 @@
-bin/
-obj/
-publish/
+/target/
+/publish/
 .vs/
-*.user
