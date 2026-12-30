@@ -4,11 +4,11 @@
 
 <h1>AI Account Switcher</h1>
 
-<a href="assets/intro.mp4">
-  <img src="assets/intro.webp" width="880" alt="AI Account Switcher demo: check each Codex account's usage and reset time from the Windows tray, then switch from a personal account to a work account. Windows 트레이에서 Codex 계정별 사용량과 초기화 시각을 확인하고 개인 계정에서 회사 계정으로 전환한다.">
+<a href="assets/intro.en.mp4">
+  <img src="assets/intro.en.webp" width="880" alt="AI Account Switcher demo: check each Codex account's usage and reset time from the Windows tray, then switch from a personal account to a work account. Windows 트레이에서 Codex 계정별 사용량과 초기화 시각을 확인하고 개인 계정에서 회사 계정으로 전환한다.">
 </a>
 
-[Watch the 16-second intro · 16초 소개 영상 보기 (MP4, sound · 소리 포함)](assets/intro.mp4)
+[Watch the 16-second intro (MP4, sound)](assets/intro.en.mp4) · [한국어 소개 영상 보기 (MP4, 소리 포함)](assets/intro.mp4)
 
 [![Latest release](https://img.shields.io/github/v/release/zinzza/AI-Account-Switcher)](https://github.com/zinzza/AI-Account-Switcher/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/zinzza/AI-Account-Switcher/total)](https://github.com/zinzza/AI-Account-Switcher/releases)
@@ -41,7 +41,7 @@ A Windows tray program for Codex (desktop app and CLI), the Claude desktop app, 
 - **Usage.** Every registered account's usage is shown as a bar with its reset time next to it. The bar on the tray icon is the current account's usage.
 - **Saved logins stay on this PC.** They are locked so that only your Windows user account can open them, and they are sent only to the service's own address when the program asks for usage.
 
-The app's interface is in Korean. This guide gives each label in Korean with its meaning in English.
+The app's interface is in Korean. The intro video shows the panel in English for illustration, and this guide gives each label in Korean with its meaning in English.
 
 ### Why
 
