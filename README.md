@@ -258,7 +258,7 @@ Releases are made with `scripts\release.ps1`. It runs the checks, tests, and bui
 | `src\settings.rs` | Appearance and colors, and run at Windows startup |
 | `src\tests\` | Tests |
 | `assets\icon.ico` | The program icon, drawn by `scripts\make-icon.py` |
-| `scripts\` | The release build, publishing to GitHub, and drawing the icon |
+| `scripts\` | The release build, publishing to GitHub, drawing the icon, and rendering the English intro video |
 | `docs\` | The release guide and working rules (Korean) |
 
 ---
@@ -518,7 +518,7 @@ cargo build --release
 | `src\settings.rs` | 화면 모드와 색, Windows 시작 시 실행 |
 | `src\tests\` | 테스트 |
 | `assets\icon.ico` | 프로그램 아이콘. `scripts\make-icon.py` 로 그린다 |
-| `scripts\` | 배포용 빌드와 GitHub 배포, 아이콘 그리기 |
+| `scripts\` | 배포용 빌드와 GitHub 배포, 아이콘 그리기, 영문 소개 영상 만들기 |
 | `docs\` | 배포 절차와 작업 규칙 |
 
 ---
